@@ -1,0 +1,21 @@
+config t
+vlan 2
+name it
+exit
+vlan 3
+name hr
+exit
+exit
+after exiting config t:
+sh vlan brief shows current vlans
+
+Port to specific Vlan: back to config t
+interface fa0/1
+switchport access vlan 2
+exit
+interface fa0/2
+switchport access vlan 3
+exit
+exit config t
+wr <-- to finalize
+sh vlan brief to see ports and vlans again

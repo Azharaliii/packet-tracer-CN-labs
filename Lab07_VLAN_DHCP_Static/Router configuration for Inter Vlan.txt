@@ -1,0 +1,48 @@
+Router configuration for Inter Vlan. here its connected to a switch with 3 vlans 10, 20, 30 through a single port, so we use sub port 
+
+en
+config t
+interface fa 0/1.10
+encapsulation dot1Q <Vlan ID 10>
+ip address 192.168.10.1 255.255.255.0
+exit
+
+interface fa 0/1.20
+encapsulation dot1Q <Vlan ID 20>
+ip address 192.168.20.1 255.255.255.0
+exit
+
+interface fa 0/1.30
+encapsulation dot1Q <Vlan ID 30>
+ip address 192.168.30.1 255.255.255.0
+exit
+interface fa0/1
+no shutdown
+exit
+exit
+show ip interface brief
+
+
+switch: fa0/1 router, fa0/2, 0/3 vlan 10, fa0/4, 0/5 vlan 20
+make vlans:
+en config t
+vlan 10
+name
+vlan 20
+name
+vlan 30
+name
+
+interface range fa0/2-3
+switchport mode access
+switchport access vlan 10
+exit
+
+interface range fa0/4-5
+switchport mode access
+switchport access vlan 20
+exit
+
+interface range fa0/1
+switchport mode trunk			<--main command
+https://www.youtube.com/watch?v=qwJlypSanLc
